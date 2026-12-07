@@ -3,23 +3,34 @@ import Die from "./component/Die";
 
 function App() {
   const [dice, setDice] = useState(generateAllNewDice());
+
   function generateAllNewDice() {
     return new Array(10).fill(0).map(() => ({
       value: Math.ceil(Math.random() * 6),
       isHeld: false,
       id: crypto.randomUUID(),
     }));
-    // const randomNumsArr = [];
-    // for (let i = 0; i < 10; i++) {
-    //   const randomNums = Math.ceil(Math.random() * 6);
-    //   randomNumsArr.push(randomNums);
-    // }
-    // return randomNumsArr;
   }
-  const diceElements = dice.map((n) => <Die key={n.id} value={n.value} />);
+
+  const diceElements = dice.map((obj) => (
+    <Die
+      key={obj.id}
+      holdNumber={() => holdNumber(obj.id)}
+      value={obj.value}
+      isHeld={obj.isHeld}
+    />
+  ));
 
   function rollDice() {
     setDice(generateAllNewDice());
+  }
+
+  function holdNumber(id) {
+    setDice((prev) =>
+      prev.map((obj) => {
+        return obj.id === id ? { ...obj, isHeld: !obj.isHeld } : obj;
+      }),
+    );
   }
 
   return (
