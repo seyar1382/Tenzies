@@ -1,16 +1,91 @@
-# React + Vite
+# Tenzies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive dice game built with React, Vite, and Tailwind CSS. Roll ten dice and hold matching values until every die shows the same number.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Roll all dice that are not currently held
+- Hold or release individual dice
+- Visual held-die state
+- Confetti and accessibility announcements on winning
+- Automatic focus on the New Game button after a win
 
-## React Compiler
+## What I Learned
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Practicing React helped me understand:
 
-## Expanding the ESLint configuration
+- Managing game state with `useState`
+- Deriving the winning state from the dice array
+- Using `useEffect` to run side effects after state changes
+- Using `useRef` to focus an element for improved accessibility
+- Passing callback functions and props to reusable components
+- Mapping collections into component elements with stable keys
+- Updating state safely using functional updates
+- Adding simple screen-reader announcements with `aria-live`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Practicing Tailwind CSS helped me:
+
+- Build layouts with flexbox and grid utility classes
+- Use conditional classes to reflect component state
+- Style interactive elements and responsive UI with utility classes
+- Apply Tailwind's `sr-only` utility for accessible content
+- Combine Tailwind CSS with custom global styles
+
+## Tech Stack
+
+- React 19
+- Vite 8
+- Tailwind CSS 4
+- React Confetti
+- ESLint
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/seyar1382/Tenzies.git
+cd Tenzies
+npm install
+```
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Open the local address shown by Vite in your browser.
+
+## Available Scripts
+
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the development server         |
+| `npm run build`   | Create a production build            |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint`    | Run ESLint                           |
+
+## How to Play
+
+1. Click **Roll Dice** to roll all dice.
+2. Click a die to hold its current value.
+3. Roll again to change the remaining dice.
+4. Hold all ten dice on the same value to win.
+5. Click **New Game** to start a new round.
+
+## Project Structure
+
+```text
+src/
+├── App.jsx             # Main game state and logic
+├── component/
+│   └── Die.jsx         # Individual die component
+├── index.css           # Global styles and Tailwind import
+└── main.jsx            # React entry point
+```
